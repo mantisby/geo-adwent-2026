@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geo-adwent 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: playful, warm, a gift between cachers
+   IDEA a cardboard advent calendar hung in a snowy spruce forest at night; every door hides a cache
+   PICTURE the board of 25 shuffled kraft doors itself, swinging open on a hinge to a type badge
+   COLOUR spruce night #0c2b23 ground, kraft #e6c792 doors, snow white, Christmas red #d8352a accent
+   TYPE Baloo 2 (rounded, friendly numbers) + Nunito
+   LAYOUT modest title + countdown over a pine band, then the board: 7 cols laptop, 4 below 900px; Sylwester door 2x2 */
+:root{color-scheme:dark;--bg:#0c2b23;--bg2:#123a2f;--ink:#f4f1e8;--mute:#b9cbbf;--kraft:#e6c792;--kraft2:#d2ab6c;--red:#d8352a;--gold:#f3c84b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(circle at 20% 30%,#ffffff18 1px,transparent 1.6px),radial-gradient(circle at 70% 80%,#ffffff12 1px,transparent 1.6px);background-size:46px 46px,71px 71px}
+h1,h2,.num{font-family:'Baloo 2',Nunito,sans-serif}
+.top{position:relative;padding:clamp(24px,4vw,48px) max(5vw,16px) 0;max-width:1240px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;position:relative;z-index:1}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
+.sub{margin:8px 0 0;color:var(--mute);max-width:56ch}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.chip{background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:8px 14px;line-height:1.25}
+.chip b{display:block;font:600 26px/1.1 'Baloo 2',sans-serif;color:var(--gold);white-space:nowrap}
+.chip span{font-size:13px;color:var(--mute)}
+.pines{display:block;width:100%;height:64px;margin-top:6px}
+.board{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 24px}
+.grid{isolation:isolate;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-flow:dense;gap:clamp(8px,1.4vw,16px);background:#08201a;border:1px solid #ffffff1a;border-radius:18px;padding:clamp(10px,1.6vw,20px);box-shadow:inset 0 2px 0 #ffffff10}
+.cell{position:relative;aspect-ratio:1/1.08;perspective:700px;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:10px}
+.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.big .num{font-size:clamp(48px,8vw,88px)}
+.big .badge{max-width:120px}
+.big .nm{font-size:18px}
+.cell:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{position:absolute;inset:9px;border-radius:4px;background:radial-gradient(circle at 50% 35%,#1d5444,#0f3229 75%);box-shadow:inset 0 3px 10px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;text-align:center}
+.badge{width:58%;max-width:76px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 0 #0005,inset 0 -4px 0 #0003,inset 0 3px 0 #fff3}
+.badge svg{width:70%;height:70%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.badge text{font-family:'Baloo 2',sans-serif;fill:#fff;stroke:none;font-weight:700}
+.nm{font:600 14px/1.15 'Baloo 2',sans-serif}
+.door{position:absolute;inset:0;border-radius:10px;transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.2,1);background:linear-gradient(160deg,var(--kraft),var(--kraft2));box-shadow:0 4px 0 #0006,inset 0 1px 0 #fff8;display:grid;place-items:center;z-index:2}
+.door::before{content:"";position:absolute;inset:7px;border:2px dashed #6b4a1a55;border-radius:6px}
+.door::after{content:"";position:absolute;left:8%;right:8%;top:-5px;height:12px;border-radius:12px 12px 8px 8px;background:#fff;box-shadow:0 2px 0 #0002}
+.num{font-size:clamp(28px,4.2vw,46px);font-weight:700;color:#7a1f17;line-height:1;text-shadow:0 1px 0 #fff6}
+.tag{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font:600 13px/1 'Baloo 2',sans-serif;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.cell.open{background:linear-gradient(160deg,var(--kraft),var(--kraft2));box-shadow:0 4px 0 #0006,inset 0 1px 0 #fff8}
+.cell.open::before{content:"";position:absolute;inset:3px;border:2px dashed #6b4a1a44;border-radius:8px}
+.cell.open::after{content:"";position:absolute;left:8%;right:8%;top:-5px;height:12px;border-radius:12px 12px 8px 8px;background:#fff;box-shadow:0 2px 0 #0002;z-index:3}
+.tearing .door{animation:tear .7s ease-in forwards;transform-origin:left top}
+@keyframes tear{0%{transform:none}35%{transform:rotate(-7deg) translate(-3%,-3%)}100%{transform:translate(-8%,70%) rotate(-28deg);opacity:0}}
+.cell.tearing{z-index:100!important}
+.today .door{box-shadow:0 4px 0 #0006,0 0 0 4px var(--gold)}
+.shake .door{animation:sh .4s}
+@keyframes sh{20%{transform:rotateY(-8deg)}50%{transform:rotateY(-3deg)}80%{transform:rotateY(-6deg)}}
+.foot{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 40px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.foot button{background:none;border:0;color:var(--mute);font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;transition:.25s;background:#fff;color:#1a2a24;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px #0007;max-width:min(92vw,440px);text-align:center;z-index:20;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ov{position:fixed;inset:0;background:#03110dcc;display:none;place-items:center;padding:16px;z-index:10}
+.ov.on{display:grid}
+.card{background:linear-gradient(var(--red) 0 10px,#fbf6ea 10px);color:#1b2b25;border-radius:22px;max-width:520px;width:100%;padding:38px clamp(18px,4vw,32px) 22px;position:relative;box-shadow:0 20px 50px #000a}
+.card .badge{width:84px;max-width:none;margin:0 0 14px}
+.card .lbl{font-size:14px;color:#5c6b64;margin:0}
+.card h2{font-size:clamp(28px,4vw,36px);line-height:1.05;letter-spacing:-.02em;margin:2px 0 16px}
+.card .what{margin:0 0 16px;color:#43524b}
+.card .wish{font:500 clamp(19px,2.6vw,22px)/1.4 'Baloo 2',sans-serif;margin:0 0 20px;padding:14px 16px;background:#fff;border-radius:14px;border:1px solid #e4dccb}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;border-radius:12px;padding:0 18px;font:600 16px 'Baloo 2',sans-serif;cursor:pointer;border:2px solid #1b2b25;background:#fff;color:#1b2b25}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:none;font-size:26px;cursor:pointer;color:#1b2b25}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.nm{font-size:13px}.head{align-items:flex-start}.pines{height:44px}}
+@media(max-width:480px){.cell:not(.big) .nm{display:none}.cell:not(.big) .badge{width:72%}.tag{font-size:11px;padding:3px 6px;bottom:6px}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}.tearing .door{animation:none;opacity:0}.shake .door{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="head">
+    <div>
+      <h1>Geo-adwent 2026</h1>
+      <p class="sub">25 okienek, typy skrzynek i życzenia na nowy rok dla każdego, kto choć raz grzebał pod kamieniem. Jedno okienko dziennie, od 7 grudnia aż do Sylwestra.</p>
+    </div>
+    <div class="stats">
+      <div class="chip"><b id="cd">–</b><span id="cdl">do Wigilii</span></div>
+      <div class="chip"><b id="cnt">0/25</b><span>otwartych okienek</span></div>
+    </div>
+  </div>
+  <svg class="pines" id="pines" aria-hidden="true"></svg>
+</header>
+<main class="board"><div class="grid" id="grid"></div></main>
+<footer class="foot">
+  <span>Okienko otwiera się o północy w swoim dniu grudnia. Otwarte okienka zapamiętuje Twoja przeglądarka.</span>
+  <button id="reset" type="button">Zamknij wszystkie okienka</button>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="ov" id="ov">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="ct">
+    <button class="x" id="x" type="button" aria-label="Zamknij">×</button>
+    <div class="badge" id="cb"></div>
+    <p class="lbl" id="cl"></p>
+    <h2 id="ct"></h2>
+    
+    <p class="wish" id="cwish"></p>
+    <div class="acts">
+      <button class="btn pri" id="copy" type="button">Kopiuj życzenie</button>
+      <button class="btn" id="close" type="button">Zamknij</button>
+    </div>
+  </div>
+</div>
+<script>
+{
+const Y=2026,KEY='geoadwent-v2-'+Y,TOTAL=25;
+const G={
+trad:'<rect x="9" y="15" width="22" height="15" rx="2"/><path d="M9 20h22M17 15v-3h6v3"/>',
+tb:'<rect x="12" y="14" width="16" height="20" rx="5" transform="rotate(-12 20 24)"/><circle cx="18.5" cy="18" r="1.6"/><path d="M18 16C16 10 21 6 26 8"/>',
+multi:'<rect x="5" y="21" width="12" height="10" rx="1.5"/><rect x="23" y="10" width="12" height="10" rx="1.5"/><path d="M17 26c5 0 5-8 6-8" stroke-dasharray="2 3"/>',
+ftf:'<circle cx="20" cy="20" r="13"/><text x="20" y="24.5" text-anchor="middle" font-size="12">FTF</text>',
+mys:'<text x="20" y="30" text-anchor="middle" font-size="28">?</text>',
+coin:'<circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="8"/><path d="M20 15.5l1.4 3 3.3.4-2.4 2.2.6 3.3-2.9-1.6-2.9 1.6.6-3.3-2.4-2.2 3.3-.4z"/>',
+earth:'<circle cx="20" cy="20" r="11"/><path d="M9.5 17c4 2 7-2 10 0s7 2 11-1M10 24c4 2 7-1 10 1s6 1 10-1"/>',
+letter:'<circle cx="20" cy="8" r="3"/><path d="M18 11h4v7h-4z"/><path d="M11 18h18v6H11z"/><path d="M10 30h20"/>',
+dnf:'<circle cx="17" cy="17" r="8.5"/><path d="M23.5 23.5l8 8M14 14l6 6M20 14l-6 6"/>',
+virt:'<rect x="10" y="14" width="20" height="16" rx="2" stroke-dasharray="3 3"/><path d="M20 5v5M30 7l-2.5 3.5M10 7l2.5 3.5"/>',
+wig:'<rect x="13" y="6" width="14" height="28" rx="3"/><path d="M20 13a3.5 3.5 0 0 1 3.5 3.5c0 3-3.5 6.5-3.5 6.5s-3.5-3.5-3.5-6.5A3.5 3.5 0 0 1 20 13z"/>',
+event:'<path d="M6 9h17v11H13l-4 4v-4H6z"/><path d="M27 15h7v11h-3v4l-4-4h-8v-3"/>',
+cam:'<circle cx="20" cy="17" r="9"/><circle cx="20" cy="17" r="3.5"/><path d="M14 33h12M20 26v7"/>',
+mug:'<path d="M6 15h28"/><path d="M8 15h9v4a4 4 0 0 1-4 4h-1a4 4 0 0 1-4-4z"/><path d="M23 15h9v4a4 4 0 0 1-4 4h-1a4 4 0 0 1-4-4z"/><path d="M16 30c2.5-1.5 5.5-1.5 8 0"/>',
+cito:'<path d="M13 15h14l-2 17H15z"/><path d="M10 15h20M17 15v-3h6v3M18 20v8M22 20v8"/>',
+lab:'<path d="M15 7h10M17 7v9l-7 12a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3l-7-12V7"/><path d="M13 24h14"/>',
+log:'<rect x="11" y="7" width="18" height="26" rx="2"/><path d="M15 7v26M19 14h6M19 19h6M19 24h4"/>',
+souv:'<path d="M13 6l7 11 7-11"/><circle cx="20" cy="25" r="8"/><path d="M20 21v8M17.5 23l2.5-2"/>',
+power:'<path d="M5 30c6-12 11 3 17-8s8-7 13-9" stroke-dasharray=".1 5.4" stroke-width="3.6"/><path d="M33 13V5l5 2-5 2"/>',
+hq:'<path d="M8 33V15l12-7 12 7v18z"/><path d="M17 33v-7h6v7M13 18h4M23 18h4"/>',
+chal:'<rect x="9" y="9" width="22" height="22" rx="2"/><path d="M16.3 9v22M23.6 9v22M9 16.3h22M9 23.6h22"/>',
+t5:'<path d="M3 32l11-17 6 9 4-5 13 13z"/><path d="M14 15V6l6 2.5-6 2.5"/>',
+mega:'<path d="M20 6l4 8.4 9.2 1.2-6.7 6.4 1.7 9.1L20 26.7l-8.2 4.4 1.7-9.1-6.7-6.4 9.2-1.2z"/>',
+nano:'<rect x="16" y="9" width="8" height="22" rx="4"/><path d="M16 15h8M12 33h16"/>',
+giga:'<path d="M18 9l3.6 7.6 8.3 1.1-6.1 5.8 1.6 8.2-7.4-4-7.4 4 1.6-8.2L6.1 17.7l8.3-1.1z" fill="#fff" fill-opacity=".25"/><path d="M32 4v6M29 7h6M33 26v5M30.5 28.5h5"/>'
+};
+const D=[
+{n:7,g:'trad',c:'#2e8b3d',k:'Typ skrzynki',t:'Tradycyjna',w:'Pojemnik leży pod opublikowanymi współrzędnymi. Klasyka od samego początku geocachingu.',s:'Niech nowy rok będzie jak dobra tradycyjna: przychodzisz, sięgasz pod kamień – i jest! Bez zagadek, bez kombinowania, sam smajlik.'},
+{n:8,g:'tb',c:'#5f6b78',k:'Geocachingowy klasyk',t:'Travel Bug',w:'Wędrujący przedmiot z numerem trackable, który podróżuje od skrzynki do skrzynki.',s:'Niech Twoje plany zajadą dalej niż najbardziej obieżyświatowy Travel Bug – i niech nikt nie zostawi ich na pół roku w szufladzie.'},
+{n:9,g:'multi',c:'#e0821c',k:'Typ skrzynki',t:'Multi-cache',w:'Kilka etapów: każdy daje wskazówkę do następnego, aż do finału.',s:'Życzę Ci roku, w którym każdy etap prowadzi prosto do następnego, a na końcu czeka finał – a nie kartka „skrzynka w konserwacji”.'},
+{n:10,g:'ftf',c:'#c99a0e',k:'Geocachingowy klasyk',t:'FTF',w:'First To Find: pierwszy podpis w logbooku świeżo opublikowanej skrzynki.',s:'Niech FTF będzie Twoje wszędzie: w kolejce po karpia, przy barszczu i w każdym nowym logbooku. A powiadomienie o publikacji niech przychodzi w najlepszy moment, nie o trzeciej w nocy.'},
+{n:11,g:'mys',c:'#2f63c8',k:'Typ skrzynki',t:'Mystery',w:'Skrzynka nieznana: współrzędne finału trzeba najpierw wyłuskać z zagadki.',s:'Niech każda zagadka pęka po pierwszej kawie, a checker świeci na zielono za pierwszym podejściem. A jak nie – niech podpowiedź w ROT13 wreszcie coś podpowie.'},
+{n:12,g:'earth',c:'#8a5a2b',k:'Typ skrzynki',t:'EarthCache',w:'Bez pojemnika: lekcja geologii w terenie i odpowiedzi wysłane właścicielowi.',s:'Niech Twój optymizm będzie twardy jak granit, a troski wietrzeją jak piaskowiec. I niech każdy właściciel EarthCache odpisuje: „Odpowiedzi poprawne, gratuluję!”.'},
+{n:13,g:'letter',c:'#3b6fb6',k:'Typ skrzynki',t:'Letterbox Hybrid',w:'Skrzynka z pieczątką; często prowadzi do niej opis drogi zamiast współrzędnych.',s:'Niech każdy dzień zostawia wyraźny odcisk – jak dobra pieczątka z letterboxa, a nie jak błoto z butów w przedpokoju.'},
+{n:14,g:'dnf',c:'#7a3b8f',k:'Geocachingowy klasyk',t:'DNF',w:'Did Not Find: wpis, którego nikt nie lubi pisać.',s:'Niech jedynym DNF-em w nowym roku będzie Did Not Finish… trzeciej dokładki makowca.'},
+{n:15,g:'virt',c:'#4b8fa8',k:'Typ skrzynki',t:'Virtual',w:'Bez pojemnika: odwiedzasz wyjątkowe miejsce i wykonujesz zadanie z opisu.',s:'Życzę Ci samych prawdziwych sukcesów – wirtualne niech zostaną dla skrzynek, które i tak nie mają pojemnika.'},
+{n:16,g:'wig',c:'#2a7fc0',k:'Typ skrzynki',t:'Wherigo',w:'Gra terenowa: cartridge prowadzi po strefach i dopiero na końcu zdradza finał.',s:'Niech Twój rok ma lepszy scenariusz niż najlepsze Wherigo, a cartridge życia nigdy nie zawiesza się w połowie strefy.'},
+{n:17,g:'nano',c:'#8e8e8e',k:'Geocachingowy klasyk',t:'Nano',w:'Najmniejszy pojemnik: magnetyczna kapsułka wielkości paznokcia z logbookiem zwiniętym w rulonik.',s:'Niech Twoje zmartwienia będą mniejsze niż nano, a radości wielkie jak ammo box. I niech nikt nie przyklei ich magnesem do najbrzydszego znaku drogowego w okolicy.'},
+{n:18,g:'cam',c:'#56616b',k:'Typ skrzynki',t:'Webcam',w:'Stajesz przed publiczną kamerą internetową i zapisujesz zrzut ekranu.',s:'Uśmiech, jesteś w kadrze! Życzę Ci roku, który chce się uwiecznić – w ostrej rozdzielczości i bez szronu na obiektywie.'},
+{n:19,g:'mug',c:'#34495e',k:'Geocachingowy klasyk',t:'Mugol',w:'Niegeocacher, który zawsze stoi dokładnie przy skrzynce.',s:'Niech mugole patrzą tylko w telefony, kiedy podejmujesz skrzynkę, a Ty zawsze wyglądasz, jakby chodziło wyłącznie o zawiązanie sznurówki.'},
+{n:20,g:'cito',c:'#3f8f2f',k:'Typ skrzynki',t:'CITO',w:'Cache In Trash Out: wspólne sprzątanie lasu, parku albo brzegu rzeki.',s:'Wyrzuć z nowego roku wszystko, co zbędne: Cache In, Trash Out – także w głowie. Niech zostanie miejsce na same dobre rzeczy.'},
+{n:21,g:'lab',c:'#0f8f8a',k:'Typ skrzynki',t:'Adventure Lab',w:'Seria punktów w aplikacji: odpowiadasz na pytania na miejscu, bez pojemników.',s:'Pięć etapów, pięć uśmiechów, zero mokrych logbooków. Życzę Ci przygód, które mieszczą się w kieszeni.'},
+{n:22,g:'log',c:'#9c6b30',k:'Geocachingowy klasyk',t:'Logbook',w:'Zeszycik w skrzynce. Podpis w nim to dowód znalezienia.',s:'Niech logbook Twojego roku nigdy się nie zapełni, długopis zawsze pisze, a kartki zostają suche. TFTC – za skrzynkę i za ten rok!'},
+{n:23,g:'t5',c:'#6d4c41',k:'Geocachingowy klasyk',t:'Teren 5',w:'Najwyższa ocena terenu: potrzebny sprzęt – lina, łódka albo płetwy.',s:'Niech żadna przeszkoda nie będzie dla Ciebie za wysoka, nawet T5 na oblodzonym dębie. Ale uprząż i tak weź – Mikołaj też jeździ zapięty.'},
+{n:24,g:'coin',c:'#b8860b',k:'Wigilia',t:'Geocoin',w:'Kolekcjonerska moneta z numerem trackable – idealny prezent pod choinkę.',s:'Mikołaj zajrzał do Twojego profilu: tyle znalezień, że pod choinką czeka geocoin. Niestety jest trackable, więc po świętach odnieś go do następnej skrzynki.'},
+{n:25,g:'event',c:'#c0392b',k:'Boże Narodzenie',t:'Event',w:'Spotkanie geocacherów: przychodzisz, rozmawiasz, logujesz „Attended”.',s:'Niech świąteczny stół będzie najlepszym eventem roku – cała rodzina z wpisem „Attended” – a nowy rok pęka od spotkań z fajnymi ludźmi i herbatą z termosu.'},
+{n:26,g:'power',c:'#d0601e',k:'Drugi dzień świąt',t:'Power trail',w:'Długi szlak skrzynek co około 161 m. Liczniki rosną, podeszwy się ścierają.',s:'Życzę Ci energii jak na power trailu: trzysta skrzynek przed obiadem – w sam raz, żeby spalić świąteczne pierogi i zrobić miejsce na sernik.'},
+{n:27,g:'souv',c:'#b03a6a',k:'Geocachingowy klasyk',t:'Souvenir',w:'Pamiątkowa grafika w profilu za znalezienie w danym kraju, regionie albo dniu.',s:'Niech pamiątki sypią się na Twój profil jak śnieg za kołnierz – a najlepsze zostaną w pamięci, nie tylko na liście.'},
+{n:28,g:'hq',c:'#00704a',k:'Typ skrzynki',t:'Geocaching HQ',w:'Skrzynka w siedzibie Geocaching HQ w Seattle; dla wielu cel pielgrzymki.',s:'Niech Twój dom będzie najlepszą kwaterą główną: ciepłą, przytulną i z dobrą kawą. Jak w Seattle, tylko bez deszczu.'},
+{n:29,g:'chal',c:'#5b4bb7',k:'Geocachingowy klasyk',t:'Challenge',w:'Mystery z warunkiem: logujesz dopiero po spełnieniu wyzwania, np. pełnej siatki D/T.',s:'Niech wszystkie wyzwania kwalifikują się same: komplet powiatów, cała siatka 81 pól D/T i kalendarz bez jednej dziury.'},
+{n:30,g:'mega',c:'#d6a21a',k:'Typ skrzynki',t:'Mega-Event',w:'Event, na który przychodzi co najmniej 500 geocacherów.',s:'Życzę Ci MEGA roku: setki uśmiechów, tysiące znajomych twarzy i ani jednej kolejki do toi-toia.'},
+{n:31,g:'giga',c:'#c62828',k:'Sylwester',t:'Giga-Event',w:'Event z ponad 5000 uczestników – największe święto geocachingu.',s:'Szczęśliwego Nowego Roku! Niech 2027 będzie GIGA: tysiące uśmiechów, pierwsze znalezienie już 1 stycznia i fajerwerki nad każdym finałem. O północy toast za wszystkie skrzynki, które jeszcze przed Tobą!'}
+];
+const ORDER=[14,9,27,7,21,12,25,18,31,10,23,16,29,8,20,13,28,11,24,17,30,15,22,19,26];
+const byN=Object.fromEntries(D.map(d=>[d.n,d]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rag=n=>{let s=n*9973+7;const r=()=>(s=s*16807%2147483647)/2147483647,p=[];
+  for(let x=0;x<100;x+=7)p.push(`${x}% ${(r()*4).toFixed(1)}%`);
+  for(let y=0;y<100;y+=7)p.push(`${(100-r()*4).toFixed(1)}% ${y}%`);
+  for(let x=100;x>0;x-=7)p.push(`${x}% ${(100-r()*4).toFixed(1)}%`);
+  for(let y=100;y>0;y-=7)p.push(`${(r()*4).toFixed(1)}% ${y}%`);
+  return `polygon(${p.join(',')})`};
+const badge=d=>`<div class="badge" style="background:${d.c}"><svg viewBox="0 0 40 40" aria-hidden="true">${G[d.g]}</svg></div>`;
+const dni=n=>n===1?'1 dzień':n+' dni';
+let opened=new Set();
+try{const h=window.claude?.hot?.data;const raw=h&&h.opened?h.opened:JSON.parse(localStorage.getItem(KEY)||'[]');opened=new Set(raw)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...opened]))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>({opened:[...opened]}));
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const avail=n=>today()>=new Date(Y,11,n);
+const isToday=n=>today().getTime()===new Date(Y,11,n).getTime();
+
+function render(){
+  $('grid').innerHTML=ORDER.map((n,i)=>{
+    const d=byN[n],o=opened.has(n)&&avail(n);
+    const st=o?`otwarte: ${d.t}`:avail(n)?'gotowe do otwarcia':`otwiera się ${n} grudnia`;
+    return `<button class="cell${n===31?' big':''}${o?' open':''}${isToday(n)?' today':''}" style="z-index:${40-i}" type="button" data-n="${n}" aria-label="Okienko ${n}, ${esc(st)}">
+      <div class="in" style="clip-path:${rag(n)}">${o?badge(d)+`<span class="nm">${esc(d.t)}</span>`:''}</div>
+      ${o?'':`<div class="door"><span class="num">${n}</span>${isToday(n)?'<span class="tag">dziś</span>':''}</div>`}</button>`}).join('');
+  $('cnt').textContent=`${[...opened].filter(avail).length}/${TOTAL}`;
+  const t=today(),toW=Math.round((new Date(Y,11,24)-t)/864e5),toNY=Math.round((new Date(Y+1,0,1)-t)/864e5);
+  const set=(a,b)=>{$('cd').textContent=a;$('cdl').textContent=b};
+  if(toW>0)set(dni(toW),'do Wigilii');
+  else if(toW===0)set('Dziś!','Wigilia');
+  else if(toNY>1)set(dni(toNY),'do Nowego Roku');
+  else if(toNY===1)set('Dziś!','Sylwester');
+  else set('TFTC','za rok 2026');
+}
+
+let tt;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+
+let cur=null,lastFocus=null;
+function show(n){
+  const d=byN[n];cur=d;lastFocus=document.activeElement;
+  $('cb').outerHTML=badge(d).replace('class="badge"','class="badge" id="cb"');
+  $('cl').textContent=(d.k==='Typ skrzynki'||d.k==='Geocachingowy klasyk')?`Okienko ${n}`:`Okienko ${n} · ${d.k}`;
+  $('ct').textContent=d.t;$('cwish').textContent=d.s;
+  $('copy').textContent='Kopiuj życzenie';
+  $('ov').classList.add('on');$('copy').focus();
+}
+function hide(){$('ov').classList.remove('on');cur=null;lastFocus?.focus?.()}
+
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('.cell');if(!b)return;const n=+b.dataset.n;
+  if(!avail(n)){
+    const t=today();const left=Math.round((new Date(Y,11,n)-t)/864e5);
+    toast(`Cierpliwości! Okienko ${n} otworzysz ${n} grudnia – za ${dni(left)}.`);
+    b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;
+  }
+  if(!b.classList.contains('open')){
+    opened.add(n);save();b.classList.add('open','tearing');
+    const d=byN[n];b.querySelector('.in').innerHTML=badge(d)+`<span class="nm">${esc(d.t)}</span>`;
+    b.setAttribute('aria-label',`Okienko ${n}, otwarte: ${d.t}`);
+    $('cnt').textContent=`${[...opened].filter(avail).length}/${TOTAL}`;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(()=>{b.querySelector('.door')?.remove();b.classList.remove('tearing')},reduce?0:700);
+    setTimeout(()=>show(n),reduce?0:650);
+  }else show(n);
+});
+$('x').onclick=hide;$('close').onclick=hide;
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')hide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)hide()});
+$('copy').onclick=async()=>{
+  if(!cur)return;
+  try{await navigator.clipboard.writeText(`🎄 Okienko ${cur.n} – ${cur.t}: ${cur.s}`);$('copy').textContent='Skopiowane!'}
+  catch(e){$('copy').textContent='Nie udało się skopiować'}
+};
+$('reset').onclick=()=>{opened.clear();save();render();toast('Wszystkie okienka zamknięte. Można otwierać od nowa!')};
+
+function pines(){
+  const s=$('pines'),W=s.clientWidth||800,H=s.clientHeight||64;let seed=7,out='';
+  const r=()=>(seed=seed*16807%2147483647)/2147483647;
+  for(let x=-10;x<W+20;x+=18+r()*26){
+    const h=H*(.45+r()*.55),w=h*.55,y=H;
+    out+=`<path d="M${x} ${y-h}L${x+w/2} ${y}H${x-w/2}Z" fill="#164a3b"/><path d="M${x} ${y-h}L${x+w*.18} ${y-h*.68}L${x} ${y-h*.74}L${x-w*.18} ${y-h*.68}Z" fill="#f4f1e8"/>`;
+  }
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=out+`<rect x="0" y="${H-3}" width="${W}" height="3" fill="#f4f1e8" opacity=".85"/>`;
+}
+const pro=new ResizeObserver(pines);pro.observe($('pines'));
+render();
+setInterval(()=>{if(!cur)render()},60000);
+}
+</script>
+</body>
+</html>
